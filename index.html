@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRASHANT // Core Matrix Portfolio</title>
+    <style>
+        :root {
+            --neon-cyan: #00f2ff;
+            --neon-magenta: #ff0055;
+            --neon-purple: #b500ff;
+            --bg-dark: #050914;
+            --terminal-green: #10b981;
+            --panel-bg: rgba(10, 20, 42, 0.6);
+            --border-glow: rgba(0, 242, 255, 0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 50% 20%, rgba(0, 242, 255, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 0, 85, 0.03) 0%, transparent 40%);
+            color: #e5e7eb;
+            font-family: 'Courier New', Courier, monospace;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(5, 9, 20, 0.85);
+            backdrop-filter: blur(12px);
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(0, 242, 255, 0.2);
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--neon-cyan);
+            text-decoration: none;
+            letter-spacing: 0.1em;
+            text-shadow: 0 0 10px rgba(0, 242, 255, 0.3);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav ul li a {
+            color: #9ca3af;
+            text-decoration: none;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            transition: all 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--neon-cyan);
+            text-shadow: 0 0 8px var(--neon-cyan);
+        }
+
+        .wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 120px 20px 60px 20px;
+        }
+
+        section {
+            padding: 60px 0;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.05);
+        }
+
+        .console-box {
+            background: var(--panel-bg);
+            border: 1px solid rgba(0, 242, 255, 0.2);
+            border-radius: 12px;
+            padding: 30px;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 15px rgba(0, 242, 255, 0.05);
+            margin-top: 20px;
+        }
+
+        .section-tag {
+            color: var(--terminal-green);
+            font-size: 0.8rem;
+            font-weight: bold;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            color: #ffffff;
+            margin-top: 5px;
+            margin-bottom: 25px;
+            letter-spacing: 0.05em;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+        }
+
+        /* Hero Layout */
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            color: #fff;
+            line-height: 1.1;
+            margin: 15px 0;
+        }
+
+        .hero-text h1 span {
+            color: var(--neon-purple);
+            text-shadow: 0 0 20px rgba(181, 0, 255, 0.4);
+        }
+
+        .hero-text p {
+            color: #9ca3af;
+            font-size: 1.1rem;
+            max-width: 650px;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .profile-frame {
+            border: 2px solid var(--neon-cyan);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(0, 242, 255, 0.2);
+            aspect-ratio: 2/3;
+            background: #111827;
+            position: relative;
+        }
+
+        .profile-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Resume Grid */
+        .resume-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .resume-node {
+            border-left: 3px solid var(--neon-purple);
+            padding-left: 15px;
+            margin-bottom: 20px;
+        }
+
+        .resume-node h4 {
+            color: #fff;
+            font-size: 1.1rem;
+        }
+
+        .resume-node span {
+            color: var(--neon-cyan);
+            font-size: 0.8rem;
+            display: block;
+            margin: 4px 0;
+        }
+
+        /* ML Simulator Setup */
+        .ml-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .control-group {
+            margin-bottom: 20px;
+        }
+
+        .control-group label {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--terminal-green);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .control-group input[type="range"] {
+            width: 100%;
+            accent-color: var(--neon-cyan);
+        }
+
+        .metrics-display {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: rgba(0,0,0,0.3);
+            border-radius: 8px;
+            border: 1px dashed rgba(0, 242, 255, 0.2);
+            padding: 20px;
+            text-align: center;
+        }
+
+        .metric-val {
+            font-size: 2.8rem;
+            font-weight: bold;
+            color: #fff;
+            text-shadow: 0 0 15px var(--neon-cyan);
+        }
+
+        /* DESKTOP-OPTIMIZED GAME SECTION HOOKS[span_0](start_span)[span_0](end_span) */
+        #game-section-mainframe {
+            display: flex;
+            justify-content: center;
+            padding: 40px;
+            background: rgba(2, 5, 13, 0.5);
+        }
+        #desktop-wrapper {
+            display: grid;
+            grid-template-columns: 240px 520px 240px; /* Restored original flawless alignment ratios[span_1](start_span)[span_1](end_span) */
+            gap: 30px; /*[span_2](start_span)[span_2](end_span) */
+            width: 100%;
+            max-width: 1100px; /*[span_3](start_span)[span_3](end_span) */
+            align-items: stretch; /*[span_4](start_span)[span_4](end_span) */
+        }
+        .control-console {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            justify-content: space-between; /*[span_5](start_span)[span_5](end_span) */
+        }
+        .game-panel {
+            background: var(--panel-bg);
+            border: 1px solid rgba(0, 242, 255, 0.2);
+            border-radius: 8px;
+            padding: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+        #core-mainframe {
+            position: relative;
+            background: rgba(5, 9, 20, 0.9);
+            border: 2px solid var(--neon-cyan);
+            border-radius: 12px;
+            padding: 10px; /*[span_6](start_span)[span_6](end_span) */
+            box-shadow: 0 0 40px rgba(0, 242, 255, 0.15), inset 0 0 30px rgba(181, 0, 255, 0.1); /*[span_7](start_span)[span_7](end_span) */
+            aspect-ratio: 1; /*[span_8](start_span)[span_8](end_span) */
+        }
+        #core-mainframe::after {
+            content: " "; display: block; position: absolute;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 242, 255, 0.03) 50%);
+            z-index: 2; background-size: 100% 4px; pointer-events: none; border-radius: 10px; /*[span_9](start_span)[span_9](end_span) */
+        }
+        #matrix-canvas {
+            width: 100%;
+            height: 100%;
+            display: block; /*[span_10](start_span)[span_10](end_span) */
+        }
+        .telemetry-node { 
+            border-left: 3px solid var(--neon-cyan); 
+            background: rgba(255,255,255,0.01); 
+            padding: 12px; 
+            margin-bottom: 12px; 
+            border-radius: 0 6px 6px 0; /*[span_11](start_span)[span_11](end_span) */
+        }
+        .telemetry-label { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--terminal-green); font-weight: bold; display: block; margin-bottom: 4px; /*[span_12](start_span)[span_12](end_span) */}
+        .telemetry-value { font-size: 1.8rem; font-weight: 800; color: #ffffff; text-shadow: 0 0 10px rgba(0, 242, 255, 0.3); /*[span_13](start_span)[span_13](end_span) */}
+        
+        #docking-bays {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            height: 100%; /*[span_14](start_span)[span_14](end_span) */
+        }
+        .bay-node { 
+            flex: 1; 
+            background: rgba(255, 255, 255, 0.01); 
+            border: 1px dashed rgba(181, 0, 255, 0.3); 
+            border-radius: 8px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            position: relative; 
+            cursor: grab; 
+            transition: all 0.2s ease; /*[span_15](start_span)[span_15](end_span) */
+        }
+        .bay-node:hover {
+            background: rgba(181, 0, 255, 0.03);
+            border-color: var(--neon-purple);
+            box-shadow: 0 0 15px rgba(181, 0, 255, 0.1); /*[span_16](start_span)[span_16](end_span) */
+        }
+        .bay-node::before {
+            content: ''; position: absolute; top: 6px; left: 6px; width: 6px; height: 6px;
+            border-top: 1px solid var(--neon-cyan); border-left: 1px solid var(--neon-cyan); opacity: 0.4; /*[span_17](start_span)[span_17](end_span) */
+        }
+
+        #terminal-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(2, 5, 13, 0.96); display: none; flex-direction: column;
+            align-items: center; justify-content: center; border-radius: 10px; z-index: 10; 
+            border: 2px solid var(--neon-magenta); box-shadow: 0 0 50px rgba(255, 0, 85, 0.3); /*[span_18](start_span)[span_18](end_span) */
+        }
+        #terminal-overlay h2 { font-size: 2.5rem; color: var(--neon-magenta); letter-spacing: 0.15em; text-shadow: 0 0 15px rgba(255,0,85,0.6); margin-bottom: 10px; /*[span_19](start_span)[span_19](end_span) */}
+        #override-btn { 
+            background: transparent; color: var(--neon-cyan); border: 1px solid var(--neon-cyan); 
+            padding: 14px 32px; font-family: monospace; font-size: 1rem; font-weight: bold; 
+            border-radius: 4px; cursor: pointer; box-shadow: 0 0 15px rgba(0, 242, 255, 0.2); 
+            text-transform: uppercase; transition: all 0.2s ease; /*[span_20](start_span)[span_20](end_span) */
+        }
+        #override-btn:hover { background: var(--neon-cyan); color: var(--bg-dark); box-shadow: 0 0 30px var(--neon-cyan); /*[span_21](start_span)[span_21](end_span) */}
+
+        /* Contact Details */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+        .contact-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(0, 242, 255, 0.15);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 242, 255, 0.02);
+        }
+        .contact-card h5 { color: var(--terminal-green); font-size: 0.75rem; text-transform: uppercase; margin-bottom: 5px;}
+        .contact-card p, .contact-card a { color: #fff; font-size: 1rem; text-decoration: none; word-break: break-all;}
+        
+        .interactive-btn {
+            background: transparent;
+            color: var(--neon-cyan);
+            border: 1px solid var(--neon-cyan);
+            padding: 10px 20px;
+            cursor: pointer;
+            font-family: inherit;
+            text-transform: uppercase;
+            font-weight: bold;
+            transition: 0.3s;
+            margin-top: 15px;
+            border-radius: 4px;
+        }
+        .interactive-btn:hover {
+            background: var(--neon-cyan);
+            color: var(--bg-dark);
+            box-shadow: 0 0 15px var(--neon-cyan);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo">&lt;PRASHANT.dev&gt;</a>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#resume">Resume</a></li>
+                <li><a href="#ml-model">Economic ML</a></li>
+                <li><a href="#block-blaster">Block Blaster</a></li>
+                <li><a href="#guess-game">Guess Core</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="wrapper">
+        
+        <!-- HOME SECTION -->
+        <section id="home" class="hero-grid">
+            <div class="hero-text">
+                <span class="section-tag">// IDENTITY CORE SYSTEM INITIALIZED</span>
+                <h1>Hi, I am <br><span>Prashant</span>.</h1>
+                <p>9th B Student at SVSU Sr. Sec. School. Aspiring IITian driven to engineer tech systems that power India's ultimate ascension to a global World Power superpower matrix.</p>
+                <a href="#contact" class="interactive-btn" style="text-decoration:none;">Initialize Connectivity</a>
+            </div>
+            <div>
+                <div class="profile-frame">
+                    <img src="IMG-20260617-WA0009.jpg" alt="Prashant Profile Matrix">
+                </div>
+            </div>
+        </section>
+
+        <!-- RESUME SECTION -->
+        <section id="resume">
+            <span class="section-tag">// 01. HARDWARE ARCHITECTURE / RESUME</span>
+            <h2>Student Matrix & Objectives</h2>
+            <div class="console-box resume-grid">
+                <div>
+                    <h3 style="color:var(--neon-cyan); margin-bottom:15px;">Education Baseline</h3>
+                    <div class="resume-node">
+                        <h4>Class 9th (Section B)</h4>
+                        <span>SVSU Sr. Sec. School</span>
+                        <p>Focusing deeply on Core Mathematics, Advanced Logical Reasoning, and Fundamental Sciences.</p>
+                    </div>
+                </div>
+                <div>
+                    <h3 style="color:var(--neon-purple); margin-bottom:15px;">Target Parameters</h3>
+                    <div class="resume-node">
+                        <h4>Aspiring IITian Strategy</h4>
+                        <span>Target: Joint Entrance Examination (JEE Advance)</span>
+                        <p>Building high-speed logic blocks, algorithmic deduction methodologies, and physics computational capacity.</p>
+                    </div>
+                </div>
+                <div>
+                    <h3 style="color:var(--terminal-green); margin-bottom:15px;">Mission Metrics</h3>
+                    <div class="resume-node">
+                        <h4>National Development Vision</h4>
+                        <span>Core Objective: India as World Power</span>
+                        <p>Harnessing artificial intelligence, deep economic data modeling, and system architectures to scale India's technology ecosystem.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ECONOMIC ML MODEL SECTION -->
+        <section id="ml-model">
+            <span class="section-tag">// 02. PREDICTIVE LOGIC SYSTEM</span>
+            <h2>Indian Economic Superpower Forecaster (ML Sim)</h2>
+            <p style="color:#9ca3af; margin-bottom:20px;">Adjust the multi-variable structural input vectors below to calculate India's optimized potential GDP valuation trajectory towards world dominance.</p>
+            <div class="console-box ml-split">
+                <div>
+                    <div class="control-group">
+                        <label>Tech & IT Infrastructure Scaling (%)</label>
+                        <input type="range" id="param-tech" min="10" max="100" value="50" oninput="runEconomicPrediction()">
+                    </div>
+                    <div class="control-group">
+                        <label>Indigenous Manufacturing Capability (%)</label>
+                        <input type="range" id="param-mfg" min="10" max="100" value="45" oninput="runEconomicPrediction()">
+                    </div>
+                    <div class="control-group">
+                        <label>Education & IIT/STEM Ecosystem Density (%)</label>
+                        <input type="range" id="param-edu" min="10" max="100" value="60" oninput="runEconomicPrediction()">
+                    </div>
+                </div>
+                <div class="metrics-display">
+                    <span style="color:#9ca3af; font-size:0.8rem; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:10px;">Projected Economic Output</span>
+                    <div class="metric-val" id="gdp-output">$5.2T</div>
+                    <span id="status-tag" style="color:var(--terminal-green); font-size:0.75rem; margin-top:10px; letter-spacing:0.15em;">STATUS: STABLE DEPLOYMENT</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- BLOCK BLASTER GAME SECTION (DESKTOP MAIN MATRIX RESTORED)[span_22](start_span)[span_22](end_span) -->
+        <section id="block-blaster">
+            <span class="section-tag">// 03. INTERACTIVE QUANTUM MAINFRAME</span>
+            <h2>Grid Blast // Integrated Desktop Simulator</h2>
+            <div class="console-box" id="game-section-mainframe">
+                <div id="desktop-wrapper">
+                    <div class="control-console">
+                        <div class="game-panel" style="height: 100%; display: flex; flex-direction: column; justify-content: center;">
+                            <div class="telemetry-node">
+                                <span class="telemetry-label">// ENERGY_SCORE</span>
+                                <span class="telemetry-value" id="val-score">0000</span>
+                            </div>
+                            <div class="telemetry-node" style="border-left-color: var(--neon-purple)">
+                                <span class="telemetry-label">// RECORD_MAX</span>
+                                <span class="telemetry-value" id="val-high">0000</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="core-mainframe">
+                        <canvas id="matrix-canvas"></canvas>
+                        <div id="terminal-overlay">
+                            <h2>MATRIX_CRITICAL</h2>
+                            <p id="system-diagnostic" style="color: #9ca3af; margin-bottom: 30px; font-size: 0.95rem;">NO COMPATIBLE SECTORS REMAINING</p>
+                            <button id="override-btn" onclick="rebootSystem()">System Override [R]</button>
+                        </div>
+                    </div>
+                    <div class="control-console">
+                        <div id="docking-bays" class="game-panel">
+                            <div class="bay-node" id="bay-0"></div>
+                            <div class="bay-node" id="bay-1"></div>
+                            <div class="bay-node" id="bay-2"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- INFINITE NUMBER GUESSING GAME SECTION -->
+        <section id="guess-game">
+            <span class="section-tag">// 04. INFINITE SYSTEM RESOLUTION</span>
+               <h2>Dynamic Bounds Infinite Number Guesser</h2>
+            <p style="color:#9ca3af; margin-bottom:15px;">The algorithm calculates new unexpected random system integer ranges on every initialization/replay attempt. Crack the sequence.</p>
+            <div class="console-box">
+                <div style="margin-bottom:15px; color:var(--neon-cyan); font-weight:bold;" id="guess-range-label">System range generated: Initializing...</div>
+                <div style="display:flex; gap:15px; align-items:center; margin-bottom:15px;">
+                    <input type="number" id="user-guess-input" placeholder="Input guess value" style="background:#111827; border:1px solid var(--neon-cyan); color:#fff; padding:10px; font-family:inherit; border-radius:4px; width:200px;">
+                    <button class="interactive-btn" style="margin:0;" onclick="submitCoreGuess()">Verify Sector</button>
+                    <button class="interactive-btn" style="margin:0; border-color:var(--neon-purple); color:var(--neon-purple);" onclick="resetGuessSystem()">Re-Generate Matrix</button>
+                </div>
+                <p id="guess-diagnostic-log" style="color:var(--terminal-green);">// Waiting for validation entry...</p>
+            </div>
+        </section>
+
+        <!-- CONTACT & ENGAGEMENT SECTION -->
+        <section id="contact">
+            <span class="section-tag">// 05. COMMUNICATIONS FRAMEWORK</span>
+            <h2>Establish Contact Protocols</h2>
+            <p style="color:#9ca3af; margin-bottom:20px;">How can I help you? If you need high-fidelity data structures, algorithmic computational solutions, or structural collaboration protocols to elevate complex systems, contact my interface below.</p>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <h5>Direct Mail Terminal</h5>
+                    <a href="mailto:prashant51159@Gmail.com">prashant51159@Gmail.com</a>
+                </div>
+                <div class="contact-card">
+                    <h5>Secure Com Line</h5>
+                    <p>+91 9817292201</p>
+                </div>
+                <div class="contact-card">
+                    <h5>Academic Base</h5>
+                    <p>SVSU Sr. Sec. School, 9th B Matrix</p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- MAIN EXECUTABLE SCRIPT ENGINE -->
+    <script>
+        // --- 1. ML ECONOMIC SIMULATOR SCHEMATICS ---
+        function runEconomicPrediction() {
+            const tech = parseFloat(document.getElementById('param-tech').value);
+            const mfg = parseFloat(document.getElementById('param-mfg').value);
+            const edu = parseFloat(document.getElementById('param-edu').value);
+            
+            let baseValuation = (tech * 0.08) + (mfg * 0.07) + (edu * 0.12);
+            let absoluteGDP = baseValuation.toFixed(1);
+            
+            document.getElementById('gdp-output').textContent = `$${absoluteGDP}T`;
+            
+            const statusTag = document.getElementById('status-tag');
+            if(absoluteGDP > 22.0) {
+                statusTag.textContent = "STATUS: ABSOLUTE SUPERPOWER ASCENSION // OBJECTIVE UNLOCKED";
+                statusTag.style.color = "var(--neon-cyan)";
+            } else if(absoluteGDP > 14.0) {
+                statusTag.textContent = "STATUS: MASSIVE ECONOMIC ACCELERATION";
+                statusTag.style.color = "var(--neon-purple)";
+            } else {
+                statusTag.textContent = "STATUS: STABLE TRAJECTORY PROGRESSION";
+                statusTag.style.color = "var(--terminal-green)";
+            }
+        }
+        runEconomicPrediction();
+
+
+        // --- 2. INFINITE BOUNDS GUESSING GAME ENGINE ---
+        let targetSecretNumber, lowBound, highBound, systemAttemptsCount;
+        function resetGuessSystem() {
+            systemAttemptsCount = 0;
+            lowBound = Math.floor(Math.random() * 500);
+            highBound = lowBound + Math.floor(Math.random() * 2500) + 500; 
+            targetSecretNumber = Math.floor(Math.random() * (highBound - lowBound + 1)) + lowBound;
+            
+            document.getElementById('guess-range-label').textContent = `System Range Generated: [ ${lowBound} ] to [ ${highBound} ]`;
+            document.getElementById('guess-diagnostic-log').textContent = `// System security updated. Input sector value.`;
+            document.getElementById('user-guess-input').value = '';
+        }
+        
+        function submitCoreGuess() {
+            const userIn = parseInt(document.getElementById('user-guess-input').value);
+            const log = document.getElementById('guess-diagnostic-log');
+            if(isNaN(userIn)) {
+                log.textContent = `// ERROR: Sector verification input required.`;
+                return;
+            }
+            systemAttemptsCount++;
+            if(userIn === targetSecretNumber) {
+                log.textContent = `// SUCCESS!! Sector unlocked in ${systemAttemptsCount} synchronization loops. Matrix structural equilibrium established.`;
+                log.style.color = "var(--neon-cyan)";
+            } else if (userIn < targetSecretNumber) {
+                log.textContent = `// INITIALIZED OUTPUT: Target vector is HIGHER than input [ Attempt count: ${systemAttemptsCount} ]`;
+                log.style.color = "var(--neon-magenta)";
+            } else {
+                log.textContent = `// INITIALIZED OUTPUT: Target vector is LOWER than input [ Attempt count: ${systemAttemptsCount} ]`;
+                log.style.color = "var(--neon-purple)";
+            }
+        }
+        resetGuessSystem();
+
+
+        // --- 3. BLOCK BLASTER INTEGRATION ENGINE (DESKTOP PRECISION RATIOS FIXED)[span_23](start_span)[span_23](end_span) ---
+        const canvas = document.getElementById('matrix-canvas');
+        const ctx = canvas.getContext('2d');
+        const MATRIX_SIZE = 10;
+        let cellBlockSize = 0;
+        let quantumGrid = Array(MATRIX_SIZE).fill().map(() => Array(MATRIX_SIZE).fill(null));
+        let scoreEngine = 0;
+        let highEngine = localStorage.getItem('grid_blast_desktop_high') || 0;
+        document.getElementById('val-high').textContent = String(highEngine).padStart(4, '0');
+        
+        const TECH_PALETTE = { 1: '#00f2ff', 2: '#ff0055', 3: '#b500ff', 4: '#eab308', 5: '#10b981', 6: '#ff6600' };
+        const MATRIX_SCHEMATICS = [
+            { matrix: [[1]], color: 1 }, { matrix: [[1, 1]], color: 2 }, { matrix: [[1], [1]], color: 2 },
+            { matrix: [[1, 1, 1]], color: 3 }, { matrix: [[1], [1], [1]], color: 3 },
+            { matrix: [[1, 1], [1, 1]], color: 4 }, { matrix: [[1, 1, 1], [0, 1, 0]], color: 5 },
+            { matrix: [[1, 0], [1, 0], [1, 1]], color: 6 }, { matrix: [[1, 1, 1], [1, 0, 0]], color: 6 }
+        ];
+        let bayRegistry = [null, null, null];
+        let interactiveNode = null;
+        let controlState = { active: false, bayID: -1, x: 0, y: 0 };
+
+        function initializeResolution() {
+            const frameBounds = 500; // Perfect original scaling threshold restored[span_24](start_span)[span_24](end_span)
+            canvas.width = frameBounds * window.devicePixelRatio;
+            canvas.height = frameBounds * window.devicePixelRatio;
+            ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+            cellBlockSize = frameBounds / MATRIX_SIZE;
+            renderMatrixFrame();
+        }
+        window.addEventListener('resize', initializeResolution);
+
+        function rebootSystem() {
+            document.getElementById('terminal-overlay').style.display = 'none';
+            quantumGrid = Array(MATRIX_SIZE).fill().map(() => Array(MATRIX_SIZE).fill(null));
+            scoreEngine = 0;
+            updateTelemetry(0);
+            bayRegistry = [null, null, null];
+            loadDockingBays();
+            initializeResolution();
+        }
+
+        function loadDockingBays() {
+            let isDockEmpty = bayRegistry.every(bay => bay === null);
+            if (isDockEmpty) {
+                for (let i = 0; i < 3; i++) {
+                    const rawData = MATRIX_SCHEMATICS[Math.floor(Math.random() * MATRIX_SCHEMATICS.length)];
+                    bayRegistry[i] = JSON.parse(JSON.stringify(rawData));
+                }
+            }
+            renderDockingGraphics();
+            evaluateGridVulnerability();
+        }
+
+        function updateTelemetry(increment) {
+            scoreEngine += increment;
+            document.getElementById('val-score').textContent = String(scoreEngine).padStart(4, '0');
+            if (scoreEngine > highEngine) {
+                highEngine = scoreEngine;
+                localStorage.setItem('grid_blast_desktop_high', highEngine);
+                document.getElementById('val-high').textContent = String(highEngine).padStart(4, '0');
+            }
+        }
+
+        function renderMatrixFrame() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let r = 0; r < MATRIX_SIZE; r++) {
+                for (let c = 0; c < MATRIX_SIZE; c++) {
+                    const cellData = quantumGrid[r][c];
+                    if (cellData) {
+                        ctx.fillStyle = TECH_PALETTE[cellData];
+                        ctx.shadowBlur = 12;
+                        ctx.shadowColor = TECH_PALETTE[cellData];
+                        drawTechBlock(ctx, c * cellBlockSize + 2, r * cellBlockSize + 2, cellBlockSize - 4, cellBlockSize - 4, 4, true);
+                    } else {
+                        ctx.fillStyle = 'rgba(6, 11, 25, 0.6)';
+                        ctx.strokeStyle = 'rgba(0, 242, 255, 0.06)';
+                        ctx.lineWidth = 1;
+                        ctx.shadowBlur = 0;
+                        drawTechBlock(ctx, c * cellBlockSize + 2, r * cellBlockSize + 2, cellBlockSize - 4, cellBlockSize - 4, 4, false);
+                    }
+                }
+            }
+
+            if (controlState.active && interactiveNode) {
+                const coordinates = mapVectorToIndex(controlState.x, controlState.y);
+                if (validateGridPlacement(interactiveNode.matrix, coordinates.row, coordinates.col)) {
+                    ctx.fillStyle = 'rgba(0, 242, 255, 0.2)';
+                    ctx.shadowBlur = 10;
+                    ctx.shadowColor = 'var(--neon-cyan)';
+                    for (let r = 0; r < interactiveNode.matrix.length; r++) {
+                        for (let c = 0; c < interactiveNode.matrix[r].length; c++) {
+                            if (interactiveNode.matrix[r][c]) {
+                                drawTechBlock(ctx, (coordinates.col + c) * cellBlockSize + 2, (coordinates.row + r) * cellBlockSize + 2, cellBlockSize - 4, cellBlockSize - 4, 4, true);
+                            }
+                        }
+                    }
+                }
+            }
+            ctx.shadowBlur = 0;
+        }
+
+        function drawTechBlock(targetCtx, x, y, width, height, radius, filled) {
+            targetCtx.beginPath();
+            targetCtx.moveTo(x + radius, y);
+            targetCtx.lineTo(x + width - radius, y);
+            targetCtx.quadraticCurveTo(x + width, y, x + width, y + radius);
+            targetCtx.lineTo(x + width, y + height - radius);
+            targetCtx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+            targetCtx.lineTo(x + radius, y + height);
+            targetCtx.quadraticCurveTo(x, y + height, x, y + height - radius);
+            targetCtx.lineTo(x, y + radius);
+            targetCtx.quadraticCurveTo(x, y, x + radius, y);
+            targetCtx.closePath();
+            if (filled) {
+                targetCtx.fill();
+                targetCtx.fillStyle = 'rgba(255,255,255,0.12)';
+                targetCtx.fillRect(x + width * 0.2, y + height * 0.2, width * 0.6, height * 0.1);
+            } else {
+                targetCtx.fill();
+                targetCtx.stroke();
+            }
+        }
+
+        function renderDockingGraphics() {
+            for (let i = 0; i < 3; i++) {
+                const elementSlot = document.getElementById(`bay-${i}`);
+                elementSlot.innerHTML = '';
+
+                if (bayRegistry[i]) {
+                    const canvasNode = document.createElement('canvas');
+                    canvasNode.width = 110; canvasNode.height = 110; // Fixed original aspect panel sizes[span_25](start_span)[span_25](end_span)
+                    const bCtx = canvasNode.getContext('2d');
+                    
+                    const struct = bayRegistry[i].matrix;
+                    const h = struct.length;
+                    const w = struct[0].length;
+                    const scalar = Math.max(h, w);
+                    const localDimension = 86 / scalar; //[span_26](start_span)[span_26](end_span)
+
+                    bCtx.fillStyle = TECH_PALETTE[bayRegistry[i].color];
+                    bCtx.shadowBlur = 8;
+                    bCtx.shadowColor = bCtx.fillStyle;
+                    
+                    const xPad = (110 - (w * localDimension)) / 2;
+                    const yPad = (110 - (h * localDimension)) / 2;
+                    for (let r = 0; r < h; r++) {
+                        for (let c = 0; c < w; c++) {
+                            if (struct[r][c]) {
+                                drawTechBlock(bCtx, xPad + c * localDimension + 2, yPad + r * localDimension + 2, localDimension - 4, localDimension - 4, 4, true);
+                            }
+                        }
+                    }
+                    elementSlot.appendChild(canvasNode);
+                }
+            }
+        }
+
+        function mapVectorToIndex(clientX, clientY) {
+            const boundaries = canvas.getBoundingClientRect();
+            const relX = clientX - boundaries.left;
+            const relY = clientY - boundaries.top;
+            const rowTarget = Math.floor((relY - (cellBlockSize * (interactiveNode.matrix.length / 2))) / cellBlockSize);
+            const colTarget = Math.floor((relX - (cellBlockSize * (interactiveNode.matrix[0].length / 2))) / cellBlockSize);
+            return { row: rowTarget, col: colTarget };
+        }
+
+        function validateGridPlacement(matrix, startR, startC) {
+            if (startR < 0 || startC < 0 || startR + matrix.length > MATRIX_SIZE || startC + matrix[0].length > MATRIX_SIZE) {
+                return false;
+            }
+            for (let r = 0; r < matrix.length; r++) {
+                for (let c = 0; c < matrix[r].length; c++) {
+                    if (matrix[r][c] && quantumGrid[startR + r][startC + c] !== null) {
+                        return false;
+                    }
+                }
+            }
+            return true;
+        }
+
+        function executeMatrixIntegration(matrix, row, col, tokenID) {
+            let coreVolume = 0;
+            for (let r = 0; r < matrix.length; r++) {
+                for (let c = 0; c < matrix[r].length; c++) {
+                    if (matrix[r][c]) {
+                        quantumGrid[row + r][col + c] = tokenID;
+                        coreVolume++;
+                    }
+                }
+            }
+            updateTelemetry(coreVolume);
+            executeHardwarePurge();
+        }
+
+        function executeHardwarePurge() {
+            let rowPurgeTargets = [];
+            let colPurgeTargets = [];
+            for (let r = 0; r < MATRIX_SIZE; r++) {
+                if (quantumGrid[r].every(node => node !== null)) rowPurgeTargets.push(r);
+            }
+            for (let c = 0; c < MATRIX_SIZE; c++) {
+                let checkCol = true;
+                for (let r = 0; r < MATRIX_SIZE; r++) {
+                    if (quantumGrid[r][c] === null) { checkCol = false; break; }
+                }
+                if (checkCol) colPurgeTargets.push(c);
+            }
+            rowPurgeTargets.forEach(r => quantumGrid[r].fill(null));
+            colPurgeTargets.forEach(c => {
+                for (let r = 0; r < MATRIX_SIZE; r++) quantumGrid[r][c] = null;
+            });
+            const massClears = rowPurgeTargets.length + colPurgeTargets.length;
+            if (massClears > 0) {
+                updateTelemetry((massClears * 30) * massClears);
+            }
+        }
+
+        function evaluateGridVulnerability() {
+            let functionalNodes = 0;
+            for (let i = 0; i < 3; i++) {
+                if (bayRegistry[i]) {
+                    functionalNodes++;
+                    let moveExists = false;
+                    for (let r = 0; r <= MATRIX_SIZE - bayRegistry[i].matrix.length; r++) {
+                        for (let c = 0; c <= MATRIX_SIZE - bayRegistry[i].matrix[0].length; c++) {
+                            if (validateGridPlacement(bayRegistry[i].matrix, r, c)) {
+                                moveExists = true; break;
+                            }
+                        }
+                        if (moveExists) break;
+                    }
+                    if (moveExists) return;
+                }
+            }
+            if (functionalNodes > 0) {
+                document.getElementById('system-diagnostic').textContent = `CRITICAL FAILURE // TERMINAL FINAL SCORE: ${scoreEngine}`;
+                document.getElementById('terminal-overlay').style.display = 'flex';
+            }
+        }
+
+        window.addEventListener('mousedown', e => {
+            const activeBay = e.target.closest('.bay-node');
+            if (!activeBay) return;
+            const registryID = parseInt(activeBay.id.split('-')[1]);
+            if (!bayRegistry[registryID]) return;
+            interactiveNode = bayRegistry[registryID];
+            controlState = { active: true, bayID: registryID, x: e.clientX, y: e.clientY };
+            activeBay.style.opacity = '0.1';
+        });
+
+        window.addEventListener('mousemove', e => {
+            if (!controlState.active) return;
+            controlState.x = e.clientX;
+            controlState.y = e.clientY;
+            renderMatrixFrame();
+        });
+
+        window.addEventListener('mouseup', () => {
+            if (!controlState.active) return;
+            const gridIndexes = mapVectorToIndex(controlState.x, controlState.y);
+            const sourceBayElement = document.getElementById(`bay-${controlState.bayID}`);
+            sourceBayElement.style.opacity = '1';
+            if (validateGridPlacement(interactiveNode.matrix, gridIndexes.row, gridIndexes.col)) {
+                executeMatrixIntegration(interactiveNode.matrix, gridIndexes.row, gridIndexes.col, interactiveNode.color);
+                bayRegistry[controlState.bayID] = null;
+                loadDockingBays();
+            }
+            interactiveNode = null;
+            controlState.active = false;
+            renderMatrixFrame();
+        });
+
+        window.addEventListener('keydown', e => {
+            if (e.key === 'r' || e.key === 'R') {
+                if (document.getElementById('terminal-overlay').style.display === 'flex') { rebootSystem(); }
+            }
+        });
+
+        rebootSystem();
+    </script>
+</body>
+</html>
